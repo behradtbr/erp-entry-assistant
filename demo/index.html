@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" style="--accent: #f5cb91"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Turn structured text into validated, reviewable ERP records with a local sandbox and REST or GraphQL adapters.">
+<title>ERP Entry Desk · Demo</title>
+<link rel="stylesheet" href="style.css">
+<script src="tour.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a href="https://github.com/behradtbr/erp-entry-assistant">GitHub repository</a></header>
+<main id="main">
+<section class="intro">
+<p class="stack">Python · FastAPI · SQLite · REST/GraphQL</p>
+<h1>ERP Entry Desk</h1>
+<p class="lede">Turn structured text into validated, reviewable ERP records with a local sandbox and REST or GraphQL adapters.</p>
+<p class="note">Walk through screenshots from the app using sample data. The local sandbox writes to its own SQLite database. Production integration requires the target ERP schema, authentication and model setup.</p>
+</section>
+<section class="tour" aria-labelledby="tour-heading">
+<h2 id="tour-heading">Walk through the app</h2>
+<nav aria-label="Demo steps"><ol class="steps"><li><a href="#step-1">Review a customer record</a></li><li><a href="#step-2">Save in the sandbox</a></li><li><a href="#step-3">Review a second example</a></li></ol></nav>
+<output id="current-step" aria-live="polite" class="sr-only"></output>
+<article id="step-1"><h3>Review a customer record</h3><p>Compare the parsed fields with the example request before approving the record.</p><figure><a class="shot-link" href="screenshots/01-desktop-customer-review.png" aria-label="View full screenshot for Review a customer record"><img src="screenshots/01-desktop-customer-review.png" alt="ERP Entry Desk interface showing review a customer record" loading="lazy"></a><figcaption>Open the screenshot to view it at full size.</figcaption></figure></article><article id="step-2"><h3>Save in the sandbox</h3><p>Confirm the prepared record and inspect the resulting saved state.</p><figure><a class="shot-link" href="screenshots/02-desktop-customer-saved.png" aria-label="View full screenshot for Save in the sandbox"><img src="screenshots/02-desktop-customer-saved.png" alt="ERP Entry Desk interface showing save in the sandbox" loading="lazy"></a><figcaption>Open the screenshot to view it at full size.</figcaption></figure></article><article id="step-3"><h3>Review a second example</h3><p>The mobile workspace shows the same review flow for an example expense.</p><figure><a class="shot-link" href="screenshots/03-mobile-expense-review.png" aria-label="View full screenshot for Review a second example"><img src="screenshots/03-mobile-expense-review.png" alt="ERP Entry Desk interface showing review a second example" loading="lazy"></a><figcaption>Open the screenshot to view it at full size.</figcaption></figure></article>
+</section>
+</main>
+<footer><a href="https://github.com/behradtbr/erp-entry-assistant#readme">Setup and usage guide</a></footer>
+</body></html>

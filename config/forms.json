@@ -1,0 +1,32 @@
+{
+  "customer": {
+    "label": "Customer", "permission": "customer:create", "path": "/customers",
+    "mutation": "mutation CreateCustomer($input: CustomerInput!) { createCustomer(input: $input) { id } }", "result_key": "createCustomer",
+    "fields": {
+      "name": {"type": "string", "required": true, "label": "Customer name", "max_length": 120},
+      "email": {"type": "email", "required": true, "label": "Email", "max_length": 254},
+      "phone": {"type": "string", "required": false, "label": "Phone", "max_length": 32}
+    }
+  },
+  "purchase_order": {
+    "label": "Purchase order", "permission": "purchase_order:create", "path": "/purchase-orders",
+    "mutation": "mutation CreatePurchaseOrder($input: PurchaseOrderInput!) { createPurchaseOrder(input: $input) { id } }", "result_key": "createPurchaseOrder",
+    "fields": {
+      "vendor": {"type": "string", "required": true, "label": "Vendor", "max_length": 120},
+      "item": {"type": "string", "required": true, "label": "Item", "max_length": 120},
+      "quantity": {"type": "integer", "required": true, "label": "Quantity", "minimum": 1, "maximum": 1000000},
+      "unit_price": {"type": "decimal", "required": true, "label": "Unit price", "minimum": 0.01, "maximum": 100000000},
+      "currency": {"type": "enum", "required": true, "label": "Currency", "values": ["INR", "USD", "EUR"]}
+    }
+  },
+  "expense": {
+    "label": "Expense", "permission": "expense:create", "path": "/expenses",
+    "mutation": "mutation CreateExpense($input: ExpenseInput!) { createExpense(input: $input) { id } }", "result_key": "createExpense",
+    "fields": {
+      "description": {"type": "string", "required": true, "label": "Description", "max_length": 240},
+      "amount": {"type": "decimal", "required": true, "label": "Amount", "minimum": 0.01, "maximum": 100000000},
+      "currency": {"type": "enum", "required": true, "label": "Currency", "values": ["INR", "USD", "EUR"]},
+      "date": {"type": "date", "required": true, "label": "Date"}
+    }
+  }
+}

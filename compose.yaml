@@ -1,0 +1,22 @@
+services:
+  entry-desk:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile
+    ports:
+      - "127.0.0.1:8077:8077"
+    environment:
+      ERP_MODE: demo
+      ERP_EXTRACTOR: demo
+      ERP_DATABASE: /opt/entry-desk/data/erp-assistant.sqlite3
+    volumes:
+      - entry-data:/opt/entry-desk/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  entry-data:

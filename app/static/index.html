@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review and save structured ERP entries from natural-language instructions.">
+  <title>Entry desk · ERP Assistant</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#instruction">Skip to entry instruction</a>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">e.</span><strong>Entry desk</strong><span class="divider">/</span><span>ERP Assistant</span></div>
+    <span id="connection" class="pill">Not connected</span>
+  </header>
+  <main>
+    <section id="connect" class="connection-panel" aria-labelledby="connect-heading">
+      <div><p class="eyebrow">YOUR WORKSPACE</p><h1 id="connect-heading">Less typing. More getting done.</h1><p>Turn an instruction into an ERP entry. Review the fields, then save with your current permissions.</p></div>
+      <form id="connect-form"><label for="token">ERP session token</label><input id="token" type="password" autocomplete="off" placeholder="Paste a token from your ERP"><div class="actions"><button type="submit" class="primary">Connect to ERP</button><button type="button" id="demo-connect">Open demo workspace</button></div><p class="helper">Session credentials stay in memory. The demo uses isolated example forms and records.</p></form>
+    </section>
+    <div id="workspace" hidden>
+      <div class="page-heading"><div><p class="eyebrow" id="workspace-name">OPERATIONS</p><h1>A new entry, in your own words.</h1><p>Describe what happened. We’ll handle the fields.</p></div><button id="disconnect">Disconnect</button></div>
+      <p class="notice" id="demo-notice" hidden>Demo workspace · Example schemas and a limited demo parser. Saves stay in this workspace.</p>
+      <div class="desk">
+        <section class="conversation" aria-labelledby="conversation-heading">
+          <div class="panel-heading"><h2 id="conversation-heading">Entry assistant</h2><span class="quiet" id="extractor-label"></span></div>
+          <div id="messages" role="log" aria-label="Conversation history" tabindex="0" aria-live="polite" aria-relevant="additions"><article class="assistant-message"><span class="speaker">ASSISTANT</span><p>Start with one entry. Include the details you know; you can fill in anything missing before saving.</p></article></div>
+          <div class="examples"><span class="eyebrow">TRY AN EXAMPLE</span><div id="examples"></div></div>
+          <form id="instruction-form"><label for="instruction">What would you like to enter?</label><textarea id="instruction" rows="4" maxlength="4000" required placeholder="Create a customer named Acme with email orders@acme.example" aria-describedby="instruction-help global-error"></textarea><div class="composer-footer"><span id="instruction-help" class="helper">One entry at a time. Nothing saves without your review.</span><button class="primary" id="prepare" type="submit">Prepare entry <span aria-hidden="true">↗</span></button></div></form>
+        </section>
+        <section class="receipt" aria-labelledby="preview-heading">
+          <div class="panel-heading"><h2 id="preview-heading">Entry preview</h2><span id="draft-status" class="pill">Awaiting instruction</span></div>
+          <div id="empty-preview"><div class="paper-icon" aria-hidden="true">≡</div><h3>The details come together here.</h3><p>Your extracted fields will appear here for a final check before they reach your ERP.</p><ol class="steps"><li>Describe the entry</li><li>Review the fields</li><li>Save to your ERP</li></ol></div>
+          <form id="preview-form" hidden><div class="receipt-title"><p class="eyebrow">RECORD TYPE</p><h3 id="form-title"></h3><p id="entry-reference" class="quiet"></p></div><div id="fields"></div><div id="entry-outcome" role="status"></div><div class="receipt-actions"><button id="save-entry" class="primary" type="submit">Save entry</button><button id="cancel-entry" type="button">Discard draft</button></div><p class="helper" id="review-note">Check these details before saving. Your ERP permissions apply.</p></form>
+          <details id="activity" hidden><summary>Entry activity</summary><ol id="activity-list"></ol></details>
+        </section>
+      </div>
+      <section class="recent" aria-labelledby="recent-heading"><div class="panel-heading"><h2 id="recent-heading">Recent entries</h2><button id="refresh-history" class="text-button">Refresh</button></div><p id="history-empty" class="quiet">No entries yet. Your work will appear here.</p><div id="history"></div></section>
+    </div>
+    <p id="global-error" role="alert"></p><p id="live-status" role="status" class="sr-only"></p>
+  </main>
+  <footer><span>Entry desk</span><span>Describe → Review → Save</span></footer>
+</body>
+</html>
